@@ -39,6 +39,7 @@ CLASS lcl_passenger_flight DEFINITION .
     METHODS
       get_description RETURNING VALUE(r_result) TYPE string_table.
 
+    CLASS-METHODS class_constructor.
     CLASS-METHODS
       get_flights_by_carrier
         IMPORTING
@@ -72,9 +73,29 @@ CLASS lcl_passenger_flight DEFINITION .
 
     DATA connection_details TYPE st_connection_details.
 
+    TYPES:
+      BEGIN OF st_connections_buffer,
+        carrier_id      TYPE /dmo/carrier_id,
+        connection_id   TYPE /dmo/connection_id,
+        airport_from_id TYPE /dmo/airport_from_id,
+        airport_to_id   TYPE /dmo/airport_to_id,
+        departure_time  TYPE /dmo/flight_departure_time,
+        arrival_time    TYPE /dmo/flight_departure_time,
+      END OF st_connections_buffer.
+
+    CLASS-DATA connections_buffer TYPE TABLE OF st_connections_buffer.
+
 ENDCLASS.
 
 CLASS lcl_passenger_flight IMPLEMENTATION.
+
+  METHOD class_constructor.
+    SELECT
+      FROM /lrn/connection
+      FIELDS carrier_id, connection_id,
+             airport_from_id, airport_to_id, departure_time, arrival_time
+      INTO TABLE @connections_buffer.
+  ENDMETHOD.
 
   METHOD get_flights_by_carrier.
 
@@ -140,12 +161,18 @@ CLASS lcl_passenger_flight IMPLEMENTATION.
       ENDTRY.
 
 * Set connection details
-      SELECT SINGLE
-        FROM /lrn/connection
-      FIELDS airport_from_id, airport_to_id, departure_time, arrival_time
-       WHERE carrier_id    = @carrier_id
-         AND connection_id = @connection_id
-        INTO @connection_details .
+*      SELECT SINGLE
+*        FROM /lrn/connection
+*      FIELDS airport_from_id, airport_to_id, departure_time, arrival_time
+*       WHERE carrier_id    = @carrier_id
+*         AND connection_id = @connection_id
+*        INTO @connection_details .
+
+  connection_details = CORRESPONDING #(
+                         connections_buffer[
+                            carrier_id = i_carrier_id
+                            connection_id = i_connection_id ]
+                            ).
 
     ENDIF.
   ENDMETHOD.
