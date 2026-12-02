@@ -22,6 +22,7 @@ CLASS lcl_passenger_flight DEFINITION .
         airport_to_id   TYPE /dmo/airport_to_id,
         departure_time  TYPE /dmo/flight_departure_time,
         arrival_time    TYPE /dmo/flight_departure_time,
+        duration        TYPE i,
       END OF st_connection_details.
 
     TYPES
@@ -81,6 +82,7 @@ CLASS lcl_passenger_flight DEFINITION .
         airport_to_id   TYPE /dmo/airport_to_id,
         departure_time  TYPE /dmo/flight_departure_time,
         arrival_time    TYPE /dmo/flight_departure_time,
+        duration        TYPE i,
       END OF st_connections_buffer.
 
     CLASS-DATA connections_buffer TYPE TABLE OF st_connections_buffer.
@@ -91,10 +93,35 @@ CLASS lcl_passenger_flight IMPLEMENTATION.
 
   METHOD class_constructor.
     SELECT
+      FROM /lrn/airport
+      FIELDS airport_id, timzone
+      INTO TABLE @DATA(airports).
+
+    SELECT
       FROM /lrn/connection
       FIELDS carrier_id, connection_id,
              airport_from_id, airport_to_id, departure_time, arrival_time
       INTO TABLE @connections_buffer.
+
+   DATA(today) = cl_abap_context_info=>get_system_date(  ).
+
+    LOOP AT connections_buffer INTO DATA(connection).
+      CONVERT DATE today
+        TIME connection-departure_time
+        TIME ZONE airports[ airport_id = connection-airport_from_id ]-timzone
+        INTO UTCLONG DATA(departure_utclong).
+
+      CONVERT DATE today
+        TIME connection-arrival_time
+        TIME ZONE airports[ airport_id = connection-airport_to_id ]-timzone
+        INTO UTCLONG DATA(arrival_utclong).
+
+      connection-duration = utclong_diff(
+                              high = arrival_utclong
+                              low = departure_utclong ) / 60.
+
+      MODIFY connections_buffer FROM connection TRANSPORTING duration.
+    ENDLOOP.
   ENDMETHOD.
 
   METHOD get_flights_by_carrier.
@@ -196,6 +223,7 @@ CLASS lcl_passenger_flight IMPLEMENTATION.
     APPEND |Occupied Seats: { seats_occ } | TO r_result.
     APPEND |Free Seats:     { seats_free } | TO r_result.
     APPEND |Ticket Price:   { price CURRENCY = currency } { currency } | TO r_result.
+    APPEND |Duration:       { connection_details-duration } minutes | TO r_result.
 
   ENDMETHOD.
 
