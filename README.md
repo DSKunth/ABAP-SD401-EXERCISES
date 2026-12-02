@@ -21,6 +21,8 @@ The exercises are developed in a SAP BTP, ABAP Environment using Eclipse ADT (AB
 | 5 - Work with the SQL Trace Tool | `ZCL_3964_SOLUTION` | Use the SQL Trace tool to analyze the program's database accesses in more detail and further improve the performance of the code. |
 | Try it out exercises - Data Types and Conversions | `ZCL_3964_ASSIGNMENTS` `ZCL_3964_PREVENT_TRUNC_ROUND` | Assign values between variables of different data types and how to prevent truncation, rounding, and invalid values |
 | 6 - Avoid Problematic Type Conversions | `ZCL_3964_SOLUTION` | Identify and correct problematic type conversions: `t_output`, `carrier_id`, and `connection_id`|
+| Try it out exercises - Calculations with Times, Dates, and Timestamps | `ZCL_3964_date_TIME` | Calculate with Times, Dates, and Timestamps |
+| 7 - Perform Calculations with Timestamps | `ZCL_3964_SOLUTION` | Add flight duration to the output by calculating based on the departure and arrival times |
 
 ## Prerequisites and Development Environment
 
