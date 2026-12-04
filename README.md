@@ -23,6 +23,8 @@ The exercises are developed in a SAP BTP, ABAP Environment using Eclipse ADT (AB
 | 6 - Avoid Problematic Type Conversions | `ZCL_3964_SOLUTION` | Identify and correct problematic type conversions: `t_output`, `carrier_id`, and `connection_id`|
 | Try it out exercises - Calculations with Times, Dates, and Timestamps | `ZCL_3964_date_TIME` | Calculate with Times, Dates, and Timestamps |
 | 7 - Perform Calculations with Timestamps | `ZCL_3964_SOLUTION` | Add flight duration to the output by calculating based on the departure and arrival times |
+| 8 - Create and Use Text Symbols | `ZCL_3964_SOLUTION` | Replace literal text from string templates with text symbols from a text pool |
+
 
 ## Prerequisites and Development Environment
 
@@ -60,24 +62,6 @@ For ABAP Unit exercises, select the relevant ABAP class and execute the tests us
 - ABAP SQL
 - Git and GitHub
 - abapGit
-
-## Repository Structure
-
-```text
-ABAP-SD401-EXERCISES
-│
-└── ZS4D401_3964
-    │
-    ├── ABAP Test Cockpit
-    │   └── ATC Check Variants
-    │       └── Z3964_VARIANT
-    │
-    └── Source Code Library
-        └── Classes
-            └── ZCL_3964_SOLUTION
-```
-
-*The repository structure will evolve as additional exercises and ABAP objects are implemented.*
 
 ## About This Project
 
