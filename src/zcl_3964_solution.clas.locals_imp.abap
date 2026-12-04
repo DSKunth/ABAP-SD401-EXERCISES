@@ -474,10 +474,10 @@ CLASS lcl_carrier IMPLEMENTATION.
 
   METHOD get_output.
 
-    APPEND |Carrier Name:       { me->name } | TO r_result.
-    APPEND |Passenger Flights:  { lines( passenger_flights ) } | TO r_result.
-    APPEND |Average free seats: { get_average_free_seats(  ) } | TO r_result.
-    APPEND |Cargo Flights:      { lines( cargo_flights     ) } | TO r_result.
+    APPEND |{ 'Carrier Name:'(001) }       { me->name }                   | TO r_result.
+    APPEND |{ 'Passenger Flights:'(002) }  { lines( passenger_flights ) } | TO r_result.
+    APPEND |{ 'Average free seats:'(003) } { get_average_free_seats(  ) } | TO r_result.
+    APPEND |{ 'Cargo Flights:'(004) }      { lines( cargo_flights     ) } | TO r_result.
 
   ENDMETHOD.
 
